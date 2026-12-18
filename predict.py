@@ -2,9 +2,8 @@
 import joblib
 import pandas as pd
 
-# Automatically looks for the .pkl model in the same folder as predict.py
 BASE_DIR = Path(__file__).resolve().parent
-MODEL_PATH = BASE_DIR / "student_model.pkl"  # Change "model.pkl" if your file has a different name
+MODEL_PATH = BASE_DIR / "student_model.pkl" 
 
 
 def load_saved_model(model_path: Path):
@@ -27,7 +26,6 @@ def predict_math_score(model, student_data: dict) -> float:
 if __name__ == "__main__":
     model = load_saved_model(MODEL_PATH)
 
-    # New student inputs to test (edit values as needed to run different test cases)
     test_students = [
         {
             "gender": "female",
